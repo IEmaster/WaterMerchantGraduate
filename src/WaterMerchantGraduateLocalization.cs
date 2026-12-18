@@ -16,7 +16,7 @@ namespace WaterMerchantGraduate {
    if (code == "schinese" || code == "zh" || code.StartsWith("zh-hans") || code == "zh-cn" || code == "zh-sg") return "zh";
    return "en";
   }
-  internal static string Code { get { return Resolve(LocHelper.GetCurrentLocaleCode(), LanguageOverride); } }
+  internal static string Code { get { return Resolve(GameLanguage.Code, LanguageOverride); } }
   internal static string Text(string key, params object[] args) {
    string[] row;
    if (!Rows.TryGetValue(key, out row)) throw new ArgumentException("Missing localization key: " + key);
@@ -32,14 +32,18 @@ namespace WaterMerchantGraduate {
       () => "Language / 语言 / 語言", new[]{"Auto","简体中文","繁體中文","English"},
       () => "Auto: follow game language / 跟随游戏 / 跟隨遊戲", false);
     LanguageOverride = language.Value;
-    language.OnChanged += value => { LanguageOverride = value; Refresh(); };
-    UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += locale => Refresh();
+    language.OnChanged += value => {
+     LanguageOverride = value;
+     if (enabled) { FollowLanguage(); Refresh(); }
+    };
    }
-   Refresh();
+   // Init runs before the game has finished loading its localization tables.
+   ApplyManifest(currentManifest);
 #endif
   }
 #if !NATIVE_BOUNDARY
-  private static bool configured;
+  private static bool configured, enabled;
+  private static void FollowLanguage() { GameLanguage.Follow(LanguageOverride == "Auto", Refresh); }
   private static ModManifest currentManifest;
   private static Action changed;
   internal static void ApplyManifest(ModManifest manifest) {
@@ -48,9 +52,22 @@ namespace WaterMerchantGraduate {
   }
   private static void Refresh() { ApplyManifest(currentManifest); if (changed != null) changed(); }
 #endif
+  internal static void Enable() {
+#if !NATIVE_BOUNDARY
+   enabled = true;
+   ApplyManifest(currentManifest);
+   FollowLanguage();
+#endif
+  }
+  internal static void Disable() {
+#if !NATIVE_BOUNDARY
+   enabled = false;
+   GameLanguage.Stop();
+#endif
+  }
   private static readonly Dictionary<string,string[]> Rows = new Dictionary<string,string[]> {
    { "mod.name", new[]{"水商一键毕业", "水商一鍵畢業", "Pure Water, One Click"} },
-   { "mod.description", new[]{"水龙头输出100%纯水，一次接满剩余容量；同步水质提示。独立运行，无需其他模组。", "水龍頭輸出100%純水，一次接滿剩餘容量；同步水質提示。獨立運作，無需其他模組。", "Faucets dispense 100% pure water and fill all remaining capacity. Matching water-quality tooltips. Standalone; no other mods required."} },
+   { "mod.description", new[]{"水龙头输出100%纯水，一次接满剩余容量；同步水质提示。独立运行，无需其他模组。 (1.0.1.5)", "水龍頭輸出100%純水，一次接滿剩餘容量；同步水質提示。獨立運作，無需其他模組。 (1.0.1.5)", "Faucets dispense 100% pure water and fill all remaining capacity. Matching water-quality tooltips. Standalone; no other mods required. (1.0.1.5)"} },
    { "quality", new[]{"出水水质：纯水", "出水水質：純水", "Output quality: pure water"} },
    { "composition", new[]{"水                         100.00%", "水                         100.00%", "Water                     100.00%"} },
    { "instruction", new[]{"将容器对水龙头使用，一次接满剩余容量。", "將容器對水龍頭使用，一次接滿剩餘容量。", "Use a container on the faucet to fill its remaining capacity."} },

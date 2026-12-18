@@ -7,8 +7,8 @@ namespace WaterMerchantGraduate
     public sealed class Entry : IMod
     {
         public void Init(ModManifest manifest) { L.Configure(manifest); }
-        public void OnEnable() { FaucetRules.Enabled = true; Debug.Log("[WaterMerchantGraduate] " + L.Text("mod.description")); }
-        public void OnDisable() { FaucetRules.Enabled = false; }
+        public void OnEnable() { FaucetRules.Enabled = true; L.Enable(); }
+        public void OnDisable() { FaucetRules.Enabled = false; L.Disable(); }
     }
 
     internal static class FaucetRules

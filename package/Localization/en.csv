@@ -1,5 +1,5 @@
 ﻿mod.name,"Pure Water, One Click"
-mod.description,Faucets dispense 100% pure water and fill all remaining capacity. Matching water-quality tooltips. Standalone; no other mods required.
+mod.description,Faucets dispense 100% pure water and fill all remaining capacity. Matching water-quality tooltips. Standalone; no other mods required. (1.0.1.5)
 quality,Output quality: pure water
 composition,Water                     100.00%
 instruction,Use a container on the faucet to fill its remaining capacity.

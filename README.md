@@ -2,12 +2,15 @@
 
 王尔德给你的水龙头增加了过滤器！现在你的水龙头可以解锁纯水材质了！
 
-
 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3841987033) · [GitHub](https://github.com/IEmaster/WaterMerchantGraduate) · [最新下载](https://github.com/IEmaster/WaterMerchantGraduate/releases/latest)
 
 ![cover](docs/cover-landscape.png)
 
-# 水商一键毕业 1.1.0
+# 水商一键毕业 1.1.1
+
+**适配游戏 1.0.1.5**
+
+模组启动时不再同步读取 Unity 的语言设置。选“跟随游戏”时，等游戏准备好语言资源后再更新文字。手动指定的语言独立生效。可以继续使用原有存档。
 
 启用后，将容器按原版方式对水龙头使用：水龙头添加的水统一为100%纯水，并一次填满容器剩余容量。无需热键、面板、AI或额外依赖。
 
@@ -29,7 +32,7 @@
 
 ## 安装
 
-订阅后在游戏模组菜单启用，按游戏提示重启。当前构建针对游戏0.46D（VERSION 100-Rev13）的API。无需其它创意工坊模组，不需要网络或文件访问权限。
+订阅后在游戏模组菜单启用，按游戏提示重启。无需其它创意工坊模组，不需要网络或文件访问权限。
 
 验证包括原生权限扫描与代码层模拟测试；模拟不等于游戏内实测。
 
@@ -49,12 +52,12 @@
 .\build.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Probably Stolen" -Tests
 ```
 
-可以用 `-CompilerPath` 指定编译器。构建脚本输出到 `package/`，执行原生权限扫描与代码模拟测试，并生成 `dist/WaterMerchantGraduate-1.1.0.zip`。测试不控制游戏窗口。
+可以用 `-CompilerPath` 指定编译器。构建脚本输出到 `package/`，执行原生权限扫描与代码模拟测试，并生成 `dist/WaterMerchantGraduate-1.1.1.zip`。测试不控制游戏窗口。
 
 `src/` 为源码，`tests/` 为测试，`package/` 为安装内容。编辑 `localization/strings.json` 后，运行 `python tools/generate-localization.py` 再重新构建。请保留模组及物品ID，以兼容已有存档。
 
 ## 封面与图库
 
-主封面采用16:9横版；原正方形封面保留在工坊附加图片中。仅更新宣传图，游戏功能版本不变。
+主封面采用16:9横版；原正方形封面保留在工坊附加图片中。
 
 [Original square artwork](https://raw.githubusercontent.com/IEmaster/WaterMerchantGraduate/main/docs/cover.png)
